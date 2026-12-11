@@ -57,6 +57,23 @@ Preview locally:
 python3 scripts/fetch_quotes.py && python3 -m http.server -d site 8090
 ```
 
+||||||| parent of affb7ef (Add Dockerfile and render.yaml for Render deployment)
+## Deploy to Render (free)
+
+The repo includes a `Dockerfile` and a `render.yaml` blueprint, and the app listens on `$PORT` (default 8080).
+
+1. Sign in at https://render.com with GitHub.
+2. **New → Blueprint**, pick `wu8216/spring-boot-demo`, and click **Apply**.
+3. When the deploy finishes, open `https://<service>.onrender.com/` (UI) or `/swagger-ui.html`.
+
+Free instances sleep after 15 minutes without traffic, so the first request afterwards takes about a minute. Pushes to `main` redeploy automatically.
+
+Run the same container locally:
+
+```bash
+docker build -t spring-boot-demo . && docker run -p 8080:8080 spring-boot-demo
+```
+
 ## Tests and coverage
 
 ```bash
