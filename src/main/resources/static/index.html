@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Price Lookup</title>
+  <link rel="stylesheet" href="stocks.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="stocks.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Stock Price Lookup</h1>
+    <p class="subtitle">Latest price and one-month history from Yahoo Finance · <a href="swagger-ui.html">API docs (Swagger)</a></p>
+  </header>
+
+  <main>
+    <form id="form" class="search" autocomplete="off" novalidate>
+      <label for="ticker">Ticker</label>
+      <input id="ticker" name="ticker" placeholder="e.g. AAPL" autofocus
+             title="1-10 letters, digits, '.', '-', '^' or '='">
+      <button type="submit">Search</button>
+      <div class="chips" aria-label="Examples">
+        <button type="button" data-ticker="AAPL">AAPL</button>
+        <button type="button" data-ticker="MSFT">MSFT</button>
+        <button type="button" data-ticker="NVDA">NVDA</button>
+        <button type="button" data-ticker="TSLA">TSLA</button>
+        <button type="button" data-ticker="^GSPC">S&amp;P 500</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <div class="card">
+        <div>
+          <h2 id="name"></h2>
+          <p id="meta" class="muted"></p>
+        </div>
+        <div class="price">
+          <span id="price"></span>
+          <span id="change"></span>
+          <p id="time" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <canvas id="chart" aria-label="One-month closing price chart" role="img"></canvas>
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <caption>Daily prices (last month)</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Open</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Close</th><th scope="col">Volume</th></tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
