@@ -75,7 +75,7 @@ function render(q) {
     change.textContent = "";
   } else {
     const sign = q.change > 0 ? "+" : "";
-    change.textContent = `${sign}${fmt(q.change)} (${sign}${fmt(q.changePercent)}%)`;
+    change.textContent = `${sign}${fmt(q.change)} (${sign}${q.changePercent == null ? "–" : q.changePercent.toFixed(2)}%)`;
     change.className = q.change >= 0 ? "up" : "down";
   }
   $("time").textContent = q.marketTime ? `As of ${new Date(q.marketTime).toLocaleString()}` : "";

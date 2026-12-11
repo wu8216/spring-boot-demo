@@ -47,6 +47,16 @@ curl http://localhost:8080/api/stocks/AAPL
 
 Settings (`application.properties`): `yahoo.finance.base-url`, `yahoo.finance.connect-timeout` (3s), `yahoo.finance.read-timeout` (5s), `spring.cache.caffeine.spec`.
 
+## GitHub Pages dashboard
+
+https://wu8216.github.io/spring-boot-demo/ is a static dashboard (`site/`) of about 25 preset stocks and indexes, grouped by sector, with sparklines, sorting and a detail view (chart, stats, daily table). GitHub Pages can't run the Spring Boot API, and Yahoo blocks direct browser calls (no CORS), so the `Publish stock dashboard` workflow runs `scripts/fetch_quotes.py` to snapshot the data into `site/data/quotes.json` and deploys `site/` to Pages. It runs on every push to `main` that touches the site, every 30 minutes during U.S. market hours on weekdays, daily, and on demand (Actions → Run workflow). Pages must use **Settings → Pages → Source: GitHub Actions**.
+
+Preview locally:
+
+```bash
+python3 scripts/fetch_quotes.py && python3 -m http.server -d site 8090
+```
+
 ## Tests and coverage
 
 ```bash
