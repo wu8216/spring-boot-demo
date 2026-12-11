@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Dashboard</title>
+  <meta name="description" content="One-month prices for popular U.S. stocks and indexes, from Yahoo Finance.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Stock Dashboard</h1>
+      <p class="muted">One-month prices from Yahoo Finance · <span id="updated">Loading…</span></p>
+    </div>
+    <a class="muted" href="https://github.com/wu8216/spring-boot-demo">Source on GitHub</a>
+  </header>
+
+  <main>
+    <section id="indexes" class="indexes" aria-label="Market indexes"></section>
+
+    <div class="toolbar">
+      <div id="groups" class="chips" role="tablist" aria-label="Sector"></div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="group">Sector</option>
+          <option value="gain">Top gainers</option>
+          <option value="loss">Top losers</option>
+          <option value="month">1-month change</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="grid" class="grid" aria-label="Stocks"></section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-name">
+    <div class="detail-head">
+      <div>
+        <h2 id="d-name"></h2>
+        <p id="d-meta" class="muted"></p>
+      </div>
+      <button id="close" class="close" aria-label="Close">×</button>
+    </div>
+    <div class="detail-price">
+      <span id="d-price"></span>
+      <span id="d-change"></span>
+      <span id="d-time" class="muted"></span>
+    </div>
+    <dl id="d-stats" class="stats"></dl>
+    <div class="chart-box"><canvas id="d-chart" role="img" aria-label="One-month closing price chart"></canvas></div>
+    <div class="table-box">
+      <table>
+        <caption>Daily prices</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Open</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Close</th><th scope="col">Volume</th></tr></thead>
+        <tbody id="d-history"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <footer class="muted">Data refreshes about every 30 minutes during U.S. market hours. Not investment advice.</footer>
+</body>
+</html>
