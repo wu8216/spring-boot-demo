@@ -1,6 +1,7 @@
 package com.example.demo.stock;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.math.RoundingMode;
 import java.time.DateTimeException;
 import java.time.Instant;
@@ -42,14 +43,14 @@ public class StockService {
 		}
 		Double previousClose = (history.size() >= 2) ? history.get(history.size() - 2).close()
 				: meta.chartPreviousClose();
-		Double change = (previousClose != null) ? round(price - previousClose, 4) : null;
+		Double change = (previousClose != null) ? roundPrice(price - previousClose) : null;
 		Double changePercent = (previousClose != null && previousClose != 0)
 				? round((price - previousClose) / previousClose * 100, 2) : null;
 		Instant marketTime = (meta.regularMarketTime() != null) ? Instant.ofEpochSecond(meta.regularMarketTime())
 				: null;
 		return new StockQuote((meta.symbol() != null) ? meta.symbol() : ticker,
 				(meta.longName() != null) ? meta.longName() : meta.shortName(), meta.currency(), meta.exchangeName(),
-				round(price, 4), round(previousClose, 4), change, changePercent, marketTime, history);
+				roundPrice(price), roundPrice(previousClose), change, changePercent, marketTime, history);
 	}
 
 	private static List<PricePoint> history(YahooChartResponse.Result result, ZoneId zone) {
@@ -68,8 +69,8 @@ public class StockService {
 				continue;
 			}
 			points.add(new PricePoint(Instant.ofEpochSecond(timestamp).atZone(zone).toLocalDate(),
-					round(at(quote.open(), i), 4), round(at(quote.high(), i), 4), round(at(quote.low(), i), 4),
-					round(close, 4), at(quote.volume(), i)));
+					roundPrice(at(quote.open(), i)), roundPrice(at(quote.high(), i)), roundPrice(at(quote.low(), i)),
+					roundPrice(close), at(quote.volume(), i)));
 		}
 		return List.copyOf(points);
 	}
@@ -88,6 +89,17 @@ public class StockService {
 		catch (DateTimeException ex) {
 			return ZoneOffset.UTC;
 		}
+	}
+
+	/** Four decimals, or four significant digits for sub-unit prices (e.g. 0.00000324). */
+	private static Double roundPrice(Double value) {
+		if (value == null || value.isNaN() || value.isInfinite()) {
+			return null;
+		}
+		BigDecimal decimal = BigDecimal.valueOf(value);
+		return (decimal.abs().compareTo(BigDecimal.ONE) < 0)
+				? decimal.round(new MathContext(4, RoundingMode.HALF_UP)).doubleValue()
+				: decimal.setScale(4, RoundingMode.HALF_UP).doubleValue();
 	}
 
 	private static Double round(Double value, int scale) {

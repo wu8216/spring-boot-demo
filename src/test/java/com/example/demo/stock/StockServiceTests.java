@@ -109,6 +109,16 @@ class StockServiceTests {
 	}
 
 	@Test
+	void keepsSignificantDigitsForSubUnitPrices() {
+		StockQuote quote = this.service.toQuote("SHIB-USD",
+				result(meta(0.0000032412, null, "UTC"), 0.0000031234, 0.0000032412));
+		assertThat(quote.price()).isEqualTo(0.000003241);
+		assertThat(quote.previousClose()).isEqualTo(0.000003123);
+		assertThat(quote.change()).isCloseTo(0.0000001182, org.assertj.core.api.Assertions.within(1e-12));
+		assertThat(quote.history().get(0).close()).isEqualTo(0.000003123);
+	}
+
+	@Test
 	void nanAndInfinityBecomeNull() {
 		StockQuote quote = this.service.toQuote("AAPL",
 				result(meta(Double.NaN, null, "UTC"), Double.POSITIVE_INFINITY, 2.0));

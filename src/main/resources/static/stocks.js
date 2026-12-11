@@ -6,8 +6,28 @@ const status = $("status");
 let chart;
 let pending;
 
-const fmt = (value, currency) => value == null ? "–"
-  : value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2, ...(currency && { style: "currency", currency }) });
+// Yahoo quotes some exchanges in minor units (e.g. London in pence, "GBp").
+const MINOR_UNITS = { GBp: "GBP", GBX: "GBP", ZAc: "ZAR", ILA: "ILS" };
+
+function fmt(value, currency) {
+  if (value == null) return "–";
+  const opts = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  if (currency) {
+    const major = MINOR_UNITS[currency];
+    if (major) {
+      value /= 100;
+      opts.maximumFractionDigits = 4;
+    }
+    Object.assign(opts, { style: "currency", currency: major || currency });
+  }
+  const abs = Math.abs(value);
+  if (abs > 0 && abs < 1) {
+    delete opts.minimumFractionDigits;
+    delete opts.maximumFractionDigits;
+    Object.assign(opts, { minimumSignificantDigits: 2, maximumSignificantDigits: 4 });
+  }
+  return value.toLocaleString(undefined, opts);
+}
 const fmtVolume = (value) => value == null ? "–" : value.toLocaleString();
 
 function setStatus(text, isError = false) {
