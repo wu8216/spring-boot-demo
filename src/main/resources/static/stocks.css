@@ -36,7 +36,7 @@ a { color: var(--accent); }
 .status { min-height: 1.5rem; margin: .75rem 0; color: var(--muted); }
 .status.error { color: var(--down); font-weight: 600; }
 
-.result { display: grid; gap: 1rem; padding-bottom: 2rem; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 2rem; }
 .result[hidden] { display: none; }
 .card:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
 .card h2 { margin: 0; }

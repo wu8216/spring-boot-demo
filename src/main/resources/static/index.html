@@ -15,10 +15,10 @@
   </header>
 
   <main>
-    <form id="form" class="search" autocomplete="off">
+    <form id="form" class="search" autocomplete="off" novalidate>
       <label for="ticker">Ticker</label>
-      <input id="ticker" name="ticker" maxlength="10" placeholder="e.g. AAPL" required autofocus
-             pattern="[A-Za-z0-9.\-\^=]{1,10}" title="1-10 letters, digits, '.', '-', '^' or '='">
+      <input id="ticker" name="ticker" placeholder="e.g. AAPL" autofocus
+             title="1-10 letters, digits, '.', '-', '^' or '='">
       <button type="submit">Search</button>
       <div class="chips" aria-label="Examples">
         <button type="button" data-ticker="AAPL">AAPL</button>

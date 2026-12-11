@@ -17,7 +17,12 @@ function setStatus(text, isError = false) {
 
 async function lookup(raw) {
   const ticker = raw.trim().toUpperCase();
-  if (!ticker) return;
+  if (!ticker) {
+    pending?.abort();
+    $("result").hidden = true;
+    setStatus("Enter a ticker symbol.", true);
+    return;
+  }
   input.value = ticker;
   history.replaceState(null, "", `?ticker=${encodeURIComponent(ticker)}`);
 
